@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kadeřnictví Olga Filáková | Zlín</title>
+    <meta name="description" content="Kadeřnictví Olgy Filákové ve Zlíně. Dámské, pánské a dětské střihy, barvení, svatební účesy. Prémiové produkty Wella a Londa. Objednejte se dnes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { overflow-x: hidden; scroll-behavior: smooth; }
+        body {
+            overflow-x: hidden;
+            font-family: 'Jost', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--ink);
+            background: var(--cream);
+        }
+
+        /* ============================================================
+           DESIGN TOKENS
+        ============================================================ */
+        :root {
+            --ink:          #1C1C1E;
+            --ink-soft:     #3A3A3C;
+            --champagne:    #C9A868;
+            --champagne-l:  #DBBF84;
+            --champagne-ll: #F2E8D4;
+            --cream:        #F9F6F1;
+            --fog:          #EDEDE9;
+            --white:        #FFFFFF;
+            --muted:        #787878;
+            --border:       #E2DDD6;
+
+            --section-pad: clamp(5rem, 10vw, 9rem);
+            --container:   1120px;
+        }
+
+        /* ============================================================
+           TYPOGRAPHY
+        ============================================================ */
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.15;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        h1 { font-size: clamp(3rem, 7vw, 5.8rem); font-weight: 700; }
+        h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+        h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--champagne);
+            margin-bottom: 1.25rem;
+        }
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 2px;
+            background: var(--champagne);
+            flex-shrink: 0;
+        }
+        .section-label-center {
+            justify-content: center;
+        }
+        .section-label-center::before { display: none; }
+        .section-label-center::after {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 2px;
+            background: var(--champagne);
+        }
+
+        /* ============================================================
+           LAYOUT
+        ============================================================ */
+        .container {
+            max-width: var(--container);
+            margin-inline: auto;
+            padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+        }
+        section { padding: var(--section-pad) 0; }
+
+        /* ============================================================
+           SCROLL REVEAL
+        ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+        .reveal-d4 { transition-delay: 0.4s; }
+
+        /* ============================================================
+           NAV
+        ============================================================ */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.1rem 0;
+            transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+        }
+        nav.scrolled {
+            background: var(--ink);
+            box-shadow: 0 2px 32px rgba(0,0,0,0.3);
+            padding: 0.8rem 0;
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            background: var(--champagne);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+        .logo:hover .logo-mark { transform: rotate(15deg); }
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.02em;
+            line-height: 1;
+        }
+        .logo-text em {
+            color: var(--champagne);
+            font-style: normal;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.04em;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--champagne); }
+        .btn-nav {
+            display: inline-block;
+            padding: 0.55rem 1.4rem;
+            background: var(--champagne);
+            color: var(--ink) !important;
+            font-weight: 600 !important;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.84rem !important;
+            letter-spacing: 0.05em;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn-nav:hover {
+            background: var(--champagne-l);
+            transform: translateY(-1px);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            display: block;
+            transition: 0.3s;
+            transform-origin: center;
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .nav-mobile {
+            display: none;
+            flex-direction: column;
+            background: var(--ink);
+            position: absolute;
+            top: calc(100% + 0.8rem);
+            left: -1.5rem;
+            right: -1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-mobile.open { display: flex; }
+        .nav-mobile a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.75);
+            font-size: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            transition: color 0.3s, background 0.3s;
+        }
+        .nav-mobile a:last-child { border: none; }
+        .nav-mobile a:hover {
+            color: var(--champagne);
+            background: rgba(201,168,104,0.05);
+        }
+
+        /* ============================================================
+           HERO
+        ============================================================ */
+        .hero {
+            background: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 9rem 0 7rem;
+        }
+
+        /* Background radial glow */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 75% 50%, rgba(201,168,104,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 15% 85%, rgba(201,168,104,0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Decorative grid lines */
+        .hero-grid-deco {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(201,168,104,0.1);
+            border: 1px solid rgba(201,168,104,0.25);
+            border-radius: 100px;
+            padding: 0.4rem 1.1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--champagne);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+        }
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--champagne);
+            border-radius: 50%;
+            animation: blink 2.2s ease-in-out infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .hero h1 em {
+            color: var(--champagne);
+            font-style: italic;
+        }
+        .hero-sub {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 460px;
+            margin-bottom: 2.75rem;
+            line-height: 1.85;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: var(--champagne);
+            color: var(--ink);
+            font-family: 'Jost', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        .btn-primary:hover {
+            background: var(--champagne-l);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(201,168,104,0.3);
+        }
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.9rem;
+            color: rgba(255,255,255,0.7);
+            font-family: 'Jost', sans-serif;
+            font-weight: 400;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .btn-ghost:hover {
+            color: var(--champagne);
+            border-color: rgba(201,168,104,0.5);
+        }
+        .btn-ghost svg { transition: transform 0.3s; }
+        .btn-ghost:hover svg { transform: translateX(4px); }
+
+        /* Hero visual — right column */
+        .hero-visual {
+            position: relative;
+        }
+        .hero-visual-frame {
+            aspect-ratio: 4/5;
+            background: linear-gradient(145deg, rgba(201,168,104,0.12) 0%, rgba(201,168,104,0.03) 100%);
+            border: 1px solid rgba(201,168,104,0.18);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Corner accents */
+        .hero-visual-frame::before,
+        .hero-visual-frame::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-color: var(--champagne);
+            border-style: solid;
+            opacity: 0.4;
+        }
+        .hero-visual-frame::before {
+            top: 20px; left: 20px;
+            border-width: 1px 0 0 1px;
+        }
+        .hero-visual-frame::after {
+            bottom: 20px; right: 20px;
+            border-width: 0 1px 1px 0;
+        }
+        .hero-ph {
+            text-align: center;
+            color: rgba(201,168,104,0.4);
+        }
+        .hero-ph svg { width: 56px; height: 56px; margin-bottom: 1rem; }
+        .hero-ph p {
+            font-family: 'Jost', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Floating info card */
+        .hero-info-card {
+            position: absolute;
+            bottom: -1.5rem;
+            left: -2rem;
+            background: var(--champagne);
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem;
+            min-width: 160px;
+        }
+        .hero-info-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1;
+        }
+        .hero-info-label {
+            font-family: 'Jost', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.2rem;
+        }
+
+        /* Scroll indicator */
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-family: 'Jost', sans-serif;
+        }
+        .hero-scroll-line {
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
+            animation: scrollLine 2.2s ease-in-out infinite;
+        }
+        @keyframes scrollLine {
+            0%, 100% { opacity: 0.35; transform: scaleY(1); }
+            50% { opacity: 0.7; transform: scaleY(1.3); }
+        }
+
+        /* ============================================================
+           SERVICES
+        ============================================================ */
+        .services {
+            background: var(--white);
+        }
+        .services-header {
+            text-align: center;
+            max-width: 600px;
+            margin-inline: auto;
+            margin-bottom: 4rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem 1.75rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .service-card::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 3px;
+            height: 0;
+            background: var(--champagne);
+            transition: height 0.35s ease;
+        }
+        .service-card:hover::after { height: 100%; }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+            border-color: rgba(201,168,104,0.3);
+        }
+        .service-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--champagne-ll);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--ink);
+        }
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.75;
+        }
+        .service-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--champagne);
+        }
+
+        /* ============================================================
+           ABOUT
+        ============================================================ */
+        .about {
+            background: var(--cream);
+        }
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        .about-visual { position: relative; }
+        .about-frame {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--champagne-ll) 0%, var(--fog) 100%);
+            border-radius: 8px;
+            position: relative;
+            overflow: visible;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .about-ph {
+            text-align: center;
+            color: var(--champagne);
+        }
+        .about-ph svg { width: 48px; height: 48px; margin-bottom: 0.75rem; }
+        .about-ph p { font-size: 0.78rem; color: var(--muted); font-family: 'Jost', sans-serif; }
+
+        .about-floating {
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            background: var(--champagne);
+            border-radius: 6px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .about-floating-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1;
+        }
+        .about-floating-label {
+            font-family: 'Jost', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-soft);
+            margin-top: 0.2rem;
+        }
+
+        .about-content h2 { margin-bottom: 1.25rem; }
+        .about-text {
+            color: var(--ink-soft);
+            line-height: 1.85;
+            margin-bottom: 1.5rem;
+            font-size: 0.97rem;
+        }
+        .about-brands {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.1rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink);
+        }
+        .brand-badge svg { color: var(--champagne); }
+
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--champagne-ll);
+            border: 1px solid rgba(201,168,104,0.3);
+            border-radius: 6px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.88rem;
+            color: var(--ink);
+        }
+        .cert-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--champagne);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cert-icon svg { color: var(--ink); }
+
+        /* ============================================================
+           WHY
+        ============================================================ */
+        .why {
+            background: var(--ink);
+            position: relative;
+            overflow: hidden;
+        }
+        .why::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(201,168,104,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .why-header {
+            text-align: center;
+            max-width: 580px;
+            margin-inline: auto;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        .why-header .section-label { color: var(--champagne); }
+        .why-header h2 { color: var(--white); }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            position: relative;
+        }
+        .why-card {
+            padding: 2.5rem 1.5rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            text-align: center;
+            transition: border-color 0.3s, background 0.3s, transform 0.3s;
+        }
+        .why-card:hover {
+            border-color: rgba(201,168,104,0.3);
+            background: rgba(201,168,104,0.04);
+            transform: translateY(-4px);
+        }
+        .why-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(201,168,104,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-inline: auto;
+            margin-bottom: 1.5rem;
+            transition: background 0.3s;
+        }
+        .why-card:hover .why-icon { background: rgba(201,168,104,0.18); }
+        .why-icon svg { color: var(--champagne); }
+        .why-card h3 { color: var(--white); font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .why-card p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.75; }
+
+        /* ============================================================
+           TESTIMONIALS
+        ============================================================ */
+        .testimonials {
+            background: var(--fog);
+        }
+        .testimonials-header {
+            text-align: center;
+            max-width: 580px;
+            margin-inline: auto;
+            margin-bottom: 4rem;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2.5rem;
+        }
+        .testi-quote-mark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            line-height: 0.8;
+            color: var(--champagne-ll);
+            margin-bottom: 1rem;
+        }
+        .testi-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--ink-soft);
+            line-height: 1.8;
+            margin-bottom: 1.75rem;
+        }
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+        .testi-avatar {
+            width: 44px;
+            height: 44px;
+            background: var(--champagne-ll);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--champagne);
+            flex-shrink: 0;
+        }
+        .testi-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--ink);
+            margin-bottom: 0.2rem;
+        }
+        .testi-stars { color: var(--champagne); font-size: 0.75rem; letter-spacing: 0.1em; }
+
+        .testimonials-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding: 1.5rem 2rem;
+            background: var(--white);
+            border-radius: 8px;
+            max-width: 340px;
+            margin-inline: auto;
+        }
+        .rating-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1;
+        }
+        .rating-stars { color: var(--champagne); font-size: 1rem; letter-spacing: 0.1em; }
+        .rating-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+        /* ============================================================
+           CONTACT
+        ============================================================ */
+        .contact {
+            background: var(--white);
+        }
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+        .contact-info h2 { margin-bottom: 1rem; }
+        .contact-info .about-text { margin-bottom: 2.5rem; }
+        .contact-items { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--champagne-ll);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-icon svg { color: var(--champagne); }
+        .contact-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+        }
+        .contact-value {
+            font-size: 0.95rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+        .contact-value a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-value a:hover { color: var(--champagne); }
+        .contact-value-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 400;
+            margin-top: 0.1rem;
+        }
+
+        /* Form */
+        .form-box {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+        }
+        .form-box h3 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+        .form-box > p { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.77rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.92rem;
+            color: var(--ink);
+            transition: border-color 0.3s;
+            outline: none;
+            appearance: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--champagne); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--ink);
+            color: var(--white);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            text-transform: uppercase;
+        }
+        .btn-submit:hover {
+            background: var(--ink-soft);
+            transform: translateY(-1px);
+        }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        footer {
+            background: var(--ink);
+            padding: 4.5rem 0 2.5rem;
+        }
+        .footer-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand .logo-text { display: inline-block; margin-bottom: 1rem; }
+        .footer-desc {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.85;
+            max-width: 280px;
+        }
+        .footer-h {
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--champagne);
+            margin-bottom: 1.25rem;
+        }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+        .footer-links a {
+            text-decoration: none;
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.5);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--champagne); }
+        .footer-cline {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.65rem;
+        }
+        .footer-cline svg { color: var(--champagne); flex-shrink: 0; margin-top: 2px; }
+        .footer-cline a { color: inherit; text-decoration: none; transition: color 0.3s; }
+        .footer-cline a:hover { color: var(--champagne); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.28); }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 960px) {
+            .hero-layout { grid-template-columns: 1fr; }
+            .hero-visual { display: none; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+            .about-visual { max-width: 380px; }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+            .footer-layout { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+            .footer-brand { grid-column: 1 / -1; }
+        }
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .services-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-layout { grid-template-columns: 1fr; gap: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-ctas { flex-direction: column; }
+            .btn-primary, .btn-ghost { text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<nav id="nav">
+    <div class="container">
+        <div class="nav-inner">
+            <a href="#hero" class="logo">
+                <div class="logo-mark">
+                    <!-- Scissors SVG -->
+                    <svg viewBox="0 0 22 22" fill="none" width="22" height="22">
+                        <circle cx="7" cy="6.5" r="2.5" stroke="#1C1C1E" stroke-width="1.4"/>
+                        <circle cx="7" cy="15.5" r="2.5" stroke="#1C1C1E" stroke-width="1.4"/>
+                        <path d="M9 8L18 3.5" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M9 14L18 18.5" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M11 11H18" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Olga <em>Filáková</em></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#sluzby">Služby</a></li>
+                <li><a href="#o-mne">O mně</a></li>
+                <li><a href="#reference">Reference</a></li>
+                <li><a href="#kontakt" class="btn-nav">Objednat se</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Otevřít menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="nav-mobile" id="navMobile">
+            <a href="#sluzby" onclick="closeMobile()">Služby</a>
+            <a href="#o-mne" onclick="closeMobile()">O mně</a>
+            <a href="#reference" onclick="closeMobile()">Reference</a>
+            <a href="#kontakt" onclick="closeMobile()">Objednat se</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="hero">
+    <div class="hero-grid-deco"></div>
+    <div class="container">
+        <div class="hero-layout">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Kadeřnictví · Zlín
+                </div>
+                <h1>Vlasy,<br>které <em>vypráví</em><br>váš příběh.</h1>
+                <p class="hero-sub">
+                    Jsem Olga Filáková — kadeřnice s více než 6 lety zkušeností.
+                    Věnuji se dámským, pánským i dětským střihům
+                    s využitím prémiových produktů Wella a Londa.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#kontakt" class="btn-primary">Objednat se</a>
+                    <a href="#sluzby" class="btn-ghost">
+                        Prohlédnout služby
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+                            <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-visual-frame">
+                    <div class="hero-ph">
+                        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <circle cx="28" cy="18" r="12"/>
+                            <path d="M8 52c0-11.046 8.954-20 20-20s20 8.954 20 20"/>
+                        </svg>
+                        <p>Foto kadeřnice</p>
+                    </div>
+                    <div class="hero-info-card">
+                        <div class="hero-info-num">6+</div>
+                        <div class="hero-info-label">let praxe</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        Scroll
+    </div>
+</section>
+
+<!-- ============================== SERVICES ============================== -->
+<section class="services" id="sluzby">
+    <div class="container">
+        <div class="services-header reveal">
+            <div class="section-label section-label-center">Nabízené služby</div>
+            <h2>Co pro vás mohu udělat</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal reveal-d1">
+                <div class="service-num">01</div>
+                <h3>Dámské střihy</h3>
+                <p>Klasické i moderní střihy přizpůsobené tvaru vaší tváře a přáním. Od každodenních účesů po slavnostní příležitosti.</p>
+                <span class="service-tag">Dámské</span>
+            </div>
+            <div class="service-card reveal reveal-d2">
+                <div class="service-num">02</div>
+                <h3>Barvení vlasů</h3>
+                <p>Profesionální barvení produkty Wella a Londa. Přirozené tóny, módní balayage, melíry i kompletní přebarvení.</p>
+                <span class="service-tag">Dámské</span>
+            </div>
+            <div class="service-card reveal reveal-d3">
+                <div class="service-num">03</div>
+                <h3>Svatební účesy</h3>
+                <p>Nezapomenutelné účesy pro váš velký den. Elegantní styling pro nevěsty i hosty — dokonalý detail do výsledné fotografie.</p>
+                <span class="service-tag">Dámské</span>
+            </div>
+            <div class="service-card reveal reveal-d1">
+                <div class="service-num">04</div>
+                <h3>Pánské střihy</h3>
+                <p>Precizní pánské střihy, holení a úprava strojkem. Tvarování kontur obličeje a obočí, black mask procedury.</p>
+                <span class="service-tag">Pánské</span>
+            </div>
+            <div class="service-card reveal reveal-d2">
+                <div class="service-num">05</div>
+                <h3>Masáž hlavy</h3>
+                <p>Relaxační masáž hlavy pro dokonalé uvolnění a stimulaci pokožky. Příjemný doplněk ke každé návštěvě salonu.</p>
+                <span class="service-tag">Pánské</span>
+            </div>
+            <div class="service-card reveal reveal-d3">
+                <div class="service-num">06</div>
+                <h3>Dětské střihy</h3>
+                <p>Milý a trpělivý přístup k nejmenším klientům. Hravá i klasická úprava v pohodové atmosféře bez obav a slz.</p>
+                <span class="service-tag">Dětské</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="about" id="o-mne">
+    <div class="container">
+        <div class="about-layout">
+            <div class="about-visual reveal">
+                <div class="about-frame">
+                    <div class="about-ph">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" width="48" height="48">
+                            <circle cx="24" cy="16" r="10"/>
+                            <path d="M7 44c0-9.389 7.611-17 17-17s17 7.611 17 17"/>
+                        </svg>
+                        <p>Foto: Olga Filáková</p>
+                    </div>
+                    <div class="about-floating">
+                        <div class="about-floating-num">6+</div>
+                        <div class="about-floating-label">let praxe</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content reveal reveal-d1">
+                <div class="section-label">O mně</div>
+                <h2>Jsem Olga Filáková</h2>
+                <p class="about-text">
+                    Kadeřnictví je pro mě víc než práce — je to řemeslo, které miluji.
+                    Věnuji se mu více než 6 let a každého klienta beru jako příležitost
+                    vytvořit něco, co mu sluší a dělá radost.
+                </p>
+                <p class="about-text">
+                    Pracuji výhradně s prémiovou vlasovou kosmetikou značek Wella a Londa,
+                    které jsou pro mě zárukou špičkové kvality a péče. Svůj obor neustále
+                    rozvíjím dalším vzděláváním a absolvovanými kurzy.
+                </p>
+                <div class="about-brands">
+                    <div class="brand-badge">
+                        <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14">
+                            <path d="M8 1l1.5 4.5H14l-3.8 2.75 1.45 4.5L8 10.1l-3.65 2.65 1.45-4.5L2 5.5h4.5z"/>
+                        </svg>
+                        Wella Professional
+                    </div>
+                    <div class="brand-badge">
+                        <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14">
+                            <path d="M8 1l1.5 4.5H14l-3.8 2.75 1.45 4.5L8 10.1l-3.65 2.65 1.45-4.5L2 5.5h4.5z"/>
+                        </svg>
+                        Londa
+                    </div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+                            <path d="M9 1.5l2 5h5.5l-4.5 3.25 1.75 5.25L9 12.25 4.25 15l1.75-5.25L1.5 6.5H7z" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    Certifikát Wella Master — 2019
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== WHY ============================== -->
+<section class="why">
+    <div class="container">
+        <div class="why-header reveal">
+            <div class="section-label section-label-center">Proč já?</div>
+            <h2>Čím se odlišuji</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal reveal-d1">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>6+ let zkušeností</h3>
+                <p>Roky praxe přinášejí jistotu ruky, znalost každého typu vlasů a schopnost poradit správný střih.</p>
+            </div>
+            <div class="why-card reveal reveal-d2">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+                        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Prémiové produkty</h3>
+                <p>Certifikovaná kosmetika Wella a Londa — zárukou zdraví vašich vlasů a trvanlivého výsledku.</p>
+            </div>
+            <div class="why-card reveal reveal-d3">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke-linecap="round"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Pro celou rodinu</h3>
+                <p>Dámy, pánové i děti — každého přijmu s úsměvem. Příjemná atmosféra bez spěchu.</p>
+            </div>
+            <div class="why-card reveal reveal-d4">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+                        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Individuální péče</h3>
+                <p>Každý klient je jedinečný. Vždy si vyslechnu vaše přání a doporučím to nejlepší pro vaše vlasy.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== TESTIMONIALS ============================== -->
+<section class="testimonials" id="reference">
+    <div class="container">
+        <div class="testimonials-header reveal">
+            <div class="section-label section-label-center">Reference</div>
+            <h2>Co říkají klienti</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal reveal-d1">
+                <div class="testi-quote-mark">"</div>
+                <p class="testi-text">
+                    Paní Olinka Filáková má krásný a milý přístup k malým dětem
+                    a vždy zvládá svou práci s výborným výsledkem. Podařilo se mi
+                    najít tak skvělou a milou kadeřnici.
+                </p>
+                <div class="testi-author">
+                    <div class="testi-avatar">A</div>
+                    <div>
+                        <div class="testi-name">Alena</div>
+                        <div class="testi-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal reveal-d2">
+                <div class="testi-quote-mark">"</div>
+                <p class="testi-text">
+                    Chodím k Olze již několik let a vždy jsem velmi spokojená
+                    se střihem i barvením. Příjemné prostředí, profesionální
+                    přístup a dokonalé uvolnění.
+                </p>
+                <div class="testi-author">
+                    <div class="testi-avatar">K</div>
+                    <div>
+                        <div class="testi-name">Spokojená klientka</div>
+                        <div class="testi-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonials-rating reveal">
+            <div>
+                <div class="rating-num">4.6</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="rating-label">průměrné hodnocení</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="contact" id="kontakt">
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-info">
+                <div class="section-label reveal">Kontakt</div>
+                <h2 class="reveal reveal-d1">Objednejte se</h2>
+                <p class="about-text reveal reveal-d1">
+                    Neváhejte mě kontaktovat telefonicky nebo mi napište.
+                    Objednat se lze také přímo v salonu.
+                </p>
+                <div class="contact-items">
+                    <div class="contact-item reveal reveal-d2">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.18a16 16 0 006.16 6.16l1.54-1.54a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Telefon</div>
+                            <div class="contact-value">
+                                <a href="tel:+420602555000">+420 602 555 ···</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal reveal-d2">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Adresa</div>
+                            <div class="contact-value">Sokolská 483</div>
+                            <div class="contact-value-sub">Zlín</div>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal reveal-d3">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Provozní hodiny</div>
+                            <div class="contact-value">Pondělí – Pátek</div>
+                            <div class="contact-value-sub">Sobota dle dohody</div>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal reveal-d3">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Instagram</div>
+                            <div class="contact-value">
+                                <a href="https://instagram.com/filakovaolga" target="_blank" rel="noopener">@filakovaolga</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-box reveal reveal-d2">
+                <h3>Napište mi</h3>
+                <p>Zanechte zprávu a ozvu se co nejdříve.</p>
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Jméno</label>
+                            <input type="text" id="name" name="name" placeholder="Vaše jméno" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+420 ...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Zájem o</label>
+                        <select id="service" name="service">
+                            <option value="">— Vyberte službu —</option>
+                            <option>Dámský střih</option>
+                            <option>Barvení vlasů</option>
+                            <option>Svatební účes</option>
+                            <option>Pánský střih</option>
+                            <option>Masáž hlavy</option>
+                            <option>Dětský střih</option>
+                            <option>Jiné</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Zpráva</label>
+                        <textarea id="message" name="message" placeholder="Vaše zpráva nebo preferovaný termín..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Odeslat zprávu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+    <div class="container">
+        <div class="footer-layout">
+            <div class="footer-brand">
+                <span class="logo-text">Olga <em>Filáková</em></span>
+                <p class="footer-desc">
+                    Kadeřnictví ve Zlíně se zaměřením na dámské, pánské
+                    a dětské střihy. Prémiová vlasová kosmetika Wella &amp; Londa.
+                </p>
+            </div>
+            <div>
+                <div class="footer-h">Navigace</div>
+                <ul class="footer-links">
+                    <li><a href="#sluzby">Služby</a></li>
+                    <li><a href="#o-mne">O mně</a></li>
+                    <li><a href="#reference">Reference</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-h">Kontakt</div>
+                <div class="footer-cline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke-linecap="round"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Sokolská 483, Zlín
+                </div>
+                <div class="footer-cline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    Po–Pá (So dle dohody)
+                </div>
+                <div class="footer-cline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15">
+                        <rect x="2" y="2" width="20" height="20" rx="5"/>
+                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round"/>
+                    </svg>
+                    <a href="https://instagram.com/filakovaolga" target="_blank" rel="noopener">@filakovaolga</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Olga Filáková. Všechna práva vyhrazena.</p>
+            <p>Kadeřnictví Zlín · Sokolská 483</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ── NAV scroll ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── Hamburger ──
+    const hamburger = document.getElementById('hamburger');
+    const navMobile = document.getElementById('navMobile');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        navMobile.classList.toggle('open');
+    });
+    function closeMobile() {
+        hamburger.classList.remove('open');
+        navMobile.classList.remove('open');
+    }
+
+    // ── Scroll Reveal ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ── Smooth anchor scroll ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                const navH = document.getElementById('nav').offsetHeight;
+                const top = target.getBoundingClientRect().top + window.scrollY - navH;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
